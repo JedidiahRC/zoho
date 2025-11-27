@@ -1,0 +1,9 @@
+[
+  {
+    "prompt": "Liste des factures non payés de ce mois\n",
+    "response": {
+      "mode": "explanation",
+      "text": "Pour obtenir la liste des factures non payées de ce mois, nous devons utiliser l'endpoint GET /invoices avec les paramètres appropriés pour filtrer les factures par date et statut. Voici comment cela pourrait être formulé :\n\n```http\nGET /invoices?status=unpaid&date=this_month\n```\n\nCela filtrera les factures qui ont le statut \"non payé\" et qui ont été émises ce mois-ci."
+    }
+  }
+]

@@ -1,0 +1,20 @@
+﻿# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.venv/
+venv/
+
+# Env & secrets
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs/Cache
+logs/
+.cache/
+zoho-assistant/

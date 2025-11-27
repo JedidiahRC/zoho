@@ -1,0 +1,154 @@
+Pour identifier les clients débiteurs dans cet ensemble de données, nous devons rechercher les factures qui ont un statut indiquant qu'elles ne sont pas encore payées, telles que "overdue", "draft", "pending_approval", ou "sent". Voici les clients débiteurs identifiés dans les données fournies :
+
+1. **SC SERVICES SARL**
+   - Factures en retard :
+     - MCCL-INV25-0018 (30,000,000 MGA, en retard de 63 jours)
+     - MCCL-INV25-0017 (30,000,000 MGA, en retard de 93 jours)
+     - MCCL-INV25-0016 (30,000,000 MGA, en retard de 124 jours)
+     - MCCL-INV25-0014 (30,000,000 MGA, en retard de 152 jours)
+     - MCCL-INV25-0013 (417,777.6 MGA, en retard de 153 jours)
+     - MCCL-INV25-0012 (417,777.6 MGA, en retard de 153 jours)
+     - MCCL-INV25-0011 (417,777.6 MGA, en retard de 153 jours)
+
+2. **CONNECTING AFRICA HOLDING**
+   - Factures en retard :
+     - DIV25-0004 (8,673,660.32 MGA, en retard de 399 jours)
+
+3. **NS Entreprise**
+   - Factures en retard :
+     - DIV25-0002 (52,800,000 MGA, en retard de 35 jours)
+
+4. **PREMIUM LOGISTICS SARL**
+   - Factures envoyées mais non payées :
+     - DIV25-0001 (161,280,000 MGA, échéance dans 25 jours)
+
+5. **SOCIÉTÉ MAKI OVERSEAS SARLU**
+   - Factures en retard :
+     - MCCL-INV25-0015 (325,970,000 MGA, en retard de 143 jours)
+
+Ces clients ont des factures qui sont soit en retard, soit toujours en attente de paiement.
+
+Pour identifier les clients débiteurs dans cet ensemble de données, nous devons rechercher les factures qui ne sont pas encore payées, c'est-à-dire celles qui ont un statut "overdue" (en retard) ou "unpaid" (non payé). Voici les clients débiteurs identifiés dans ce lot de données :
+
+1. **SC SERVICES SARL**
+   - Factures en retard :
+     - MCCL-INV25-0006
+     - MCCL-INV25-0005
+     - MCCL-INV25-0004
+     - MCCL-INV25-0003
+     - MCCL-INV25-0001
+     - MCCL-INV24-0371
+     - MCCL-INV24-0370
+     - MCCL-INV24-0369
+     - MCCL-INV24-0367
+     - MCCL-INV24-0366
+
+2. **Galana Raffinerie Terminal S.A.**
+   - Facture en retard :
+     - MCCL-INV24-0374
+
+Ces clients ont des factures qui sont en retard de paiement selon les données fournies.
+
+Pour identifier les clients débiteurs dans le lot de données fourni, nous devons examiner les factures ayant un statut "overdue" (en retard) ou "unpaid" (non payé). Voici les clients débiteurs identifiés :
+
+1. **SC SERVICES SARL**
+   - Facture numéro : MCCL-INV24-0362
+   - Montant total : 7,200,000 MGA
+   - Solde restant : 7,200,000 MGA
+   - Statut : overdue
+
+2. **SC SERVICES SARL**
+   - Facture numéro : MCCL-INV24-0361
+   - Montant total : 7,200,000 MGA
+   - Solde restant : 6,122,383.3 MGA
+   - Statut : overdue
+
+3. **SC SERVICES SARL**
+   - Facture numéro : MCCL-INV24-0346
+   - Montant total : 30,000,000 MGA
+   - Solde restant : 30,000,000 MGA
+   - Statut : overdue
+
+Ces clients ont des factures en retard de paiement, ce qui les classe comme débiteurs.
+
+Pour déterminer les clients débiteurs, nous devons identifier les factures qui ne sont pas encore entièrement payées, c'est-à-dire celles qui ont un solde restant à payer. Dans le lot de données fourni, toutes les factures ont un statut "paid" et un solde ("balance") de 0.0, ce qui signifie qu'aucun des clients n'est débiteur pour ces factures. Tous les clients listés ont réglé leurs factures en totalité.
+
+Si tu cherches à identifier des clients débiteurs, il faudrait rechercher des factures avec un statut autre que "paid" ou un solde supérieur à 0.0.
+
+Pour identifier les clients débiteurs dans le lot de données fournies, nous devons rechercher les factures qui ont un solde supérieur à zéro. Cependant, dans les données que tu as partagées, toutes les factures ont un statut "paid" et un "balance" de 0.0, ce qui signifie qu'il n'y a pas de clients débiteurs dans ce lot de données.
+
+Si tu cherches à identifier des factures impayées ou partiellement payées, tu devrais rechercher des factures avec un statut "unpaid" ou "partially_paid" et un solde ("balance") supérieur à zéro.
+
+Pour identifier les clients débiteurs dans cet ensemble de données, nous devons rechercher les factures dont le statut est "unpaid" ou "partially_paid". Cependant, dans les données fournies, toutes les factures ont le statut "paid" ou "void". Cela signifie qu'il n'y a pas de clients débiteurs dans ce lot de données.
+
+Si tu souhaites obtenir une liste des clients débiteurs, il faudrait effectuer une nouvelle requête API pour récupérer les factures avec le statut "unpaid" ou "partially_paid". Voici comment procéder :
+
+```json
+{
+  "mode": "api",
+  "method": "GET",
+  "endpoint": "/invoices",
+  "params": {
+    "status": "unpaid",
+    "filter_by": "Status.All"
+  }
+}
+```
+
+Cette requête récupérera toutes les factures non payées, ce qui te permettra d'identifier les clients débiteurs.
+
+Pour identifier les clients débiteurs dans le lot de données fourni, nous devons examiner les factures dont le statut est "overdue" (en retard). Voici les clients débiteurs extraits des données :
+
+1. **Carbones Holding GmbH**
+   - **Invoice Number**: MCCL-INV24-0269
+   - **Status**: Overdue
+   - **Due Days**: En retard de 451 jours
+   - **Total Amount**: 39,576.92 USD
+
+Carbones Holding GmbH est le seul client débiteur dans le lot de données fourni, avec une facture en retard de paiement.
+
+Les clients débiteurs sont ceux qui ont des factures en retard de paiement. Dans le lot de données que tu as fourni, les clients suivants ont des factures en retard :
+
+1. **LC Transporter**
+   - Invoice Number: MCCL-INV24-0257
+   - Total: 190,000.01 MGA
+   - Balance: 190,000.01 MGA
+   - Status: Overdue
+
+2. **LC Transporter**
+   - Invoice Number: MCCL-INV24-0256
+   - Total: 855,000.04 MGA
+   - Balance: 820,567.88 MGA
+   - Status: Overdue
+
+Ces clients ont des factures qui n'ont pas été payées à la date d'échéance et sont donc considérés comme débiteurs.
+
+Pour identifier les clients débiteurs dans le lot de données fourni, nous devons rechercher les factures qui ne sont pas entièrement payées, c'est-à-dire celles qui ont un statut autre que "paid" et un solde restant (`balance`) supérieur à zéro. Dans les données fournies, il y a une facture avec le statut "overdue", ce qui signifie qu'elle est en retard de paiement. Voici les détails de cette facture :
+
+- **Client**: Mitra Sk south africa pty ltd
+- **Numéro de facture**: MCCL-INV24-0229
+- **Montant total**: 890.0 USD
+- **Solde restant**: 279.5 USD
+- **Statut**: Overdue
+
+Cela signifie que le client "Mitra Sk south africa pty ltd" a une facture en retard avec un solde restant de 279.5 USD.
+
+Pour identifier les clients débiteurs dans ce lot de données, nous devons examiner les factures dont le statut est "overdue" ou celles qui ont un solde (`balance`) supérieur à zéro. Voici les clients débiteurs identifiés :
+
+1. **ARIVA LOGISTICS MADAGASCAR SARL**
+   - **Invoice Number**: MCCL-INV24-0206
+   - **Balance**: 95,000 MGA
+   - **Status**: Overdue
+
+2. **Carbones Holding GmbH**
+   - **Invoice Number**: MCCL-INV24-0203
+   - **Balance**: 42 USD (converti en MGA selon le taux de change)
+   - **Status**: Overdue
+
+Ces clients ont des factures en retard de paiement ou avec un solde restant dû.
+
+Profit & loss par activité sur le trimestre dernier 
+Situation de trésorerie pour la fin de ce mois
+Tendance en besoin de trésorerie sur ce trimestre en se basant sur la situation du trimestre dernier 
+Récapitulation des TVA deductibles et collectées sur le mois de juin 2025
+Chiffres d'affaires généré par utilisateur

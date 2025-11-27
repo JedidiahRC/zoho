@@ -1,0 +1,17 @@
+todo
+historique
+mise en prod
+
+curl --request POST \
+  --url https://accounts.zoho.com/oauth/v2/token \
+  --header 'Content-Type: application/x-www-form-urlencoded' \
+  --data 'grant_type=authorization_code' \
+  --data 'client_id=1000.2RUY0ORMC3WFZJ9WDR5738NIWDFLQO' \
+  --data 'client_secret=d570e812f3cdabab125d49b944f1886748cceb1b8a' \
+  --data 'redirect_uri=http://localhost/oauth/callback' \
+  --data 'code=1000.d030efcb3e88be52d60974c76170d2a3.88035539f086b5835382fcf7d90a93ca&location=us&accounts-server=https%3A%2F%2Faccounts.zoho.com'
+
+{"access_token":"1000.dcb92343f66eecd43248bbc26a7508df.61b7f8fb258264745e80a0ffb270dadf","refresh_token":"1000.c76b86ca55220c536c3806fa806b98f9.56f78288f4fc67e6cb77a03d46cec45c","scope":"ZohoBooks.fullaccess.ALL","api_domain":"https://www.zohoapis.com","token_type":"Bearer","expires_in":3600}
+
+
+https://accounts.zoho.com/oauth/v2/auth?scope=ZohoBooks.fullaccess.ALL&client_id=1000.2RUY0ORMC3WFZJ9WDR5738NIWDFLQO&response_type=code&access_type=offline&redirect_uri=http://localhost/oauth/callback

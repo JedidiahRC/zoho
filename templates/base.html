@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zoho Assistant</title>
+  <link rel="icon" href="{{ url_for('static', filename='zoho1.ico') }}" type="image/x-icon">
+  <style>
+    :root{
+      --bg:#021024; /* page bg */
+      --panel:#052659; /* panels */
+      --primary:#5483B3; /* primary buttons */
+      --muted:#7DA0CA; /* subtle text */
+      --accent:#C1E8FF; /* accents */
+      --text:#E6F2FF; /* readable on dark */
+      --error:#ef4444; --ok:#10b981;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial}
+
+    .layout{display:grid;grid-template-columns:280px 1fr;gap:0;height:100%}
+    .sidebar{background:rgba(255,255,255,0.03);border-right:1px solid rgba(255,255,255,.06);padding:14px;overflow:auto}
+    .brand{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+    .brand .logo-img{width:22px;height:22px;object-fit:contain;border-radius:4px;background:transparent}
+    .brand h1{font-size:16px;margin:0}
+    .history{display:flex;flex-direction:column;gap:6px}
+    .history button{width:100%;text-align:left;background:transparent;border:1px solid rgba(255,255,255,.08);color:var(--text);padding:8px 10px;border-radius:10px;cursor:pointer}
+    .history button:hover{background:rgba(255,255,255,.05)}
+
+    .main{display:flex;flex-direction:column;height:100%;position:relative;padding-bottom:120px}
+    header{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.02)}
+    header h2{font-size:16px;margin:0}
+    .muted{color:var(--muted)}
+
+    .content{display:flex;flex-direction:column;gap:12px;padding:18px 0;width:100%}
+    .chat{padding:0 28px}
+    .banner{border-radius:10px;padding:12px 14px;border:1px solid transparent}
+    .banner.error{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.35)}
+    .banner.ok{background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.35)}
+
+    .chat{display:flex;flex-direction:column;gap:12px}
+    .msg{display:flex;gap:10px;align-items:flex-start}
+    .msg.user{justify-content:flex-end}
+    .msg.bot{justify-content:flex-start;padding-left:20px}
+    .avatar{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#001b36}
+    .avatar.user{background:var(--accent)}
+    .avatar.bot{background:var(--primary)}
+    .bubble{max-width:82%;background:var(--panel);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:10px 12px;white-space:pre-wrap;word-wrap:break-word}
+    .msg.user .bubble{margin-left:auto}
+    .msg.user .bubble{background:rgba(193,232,255,.08)}
+
+    .composer{position:fixed;left:280px;right:0;bottom:0;display:flex;gap:10px;padding:12px 18px;border-top:1px solid rgba(255,255,255,.06);background:rgba(2,16,36,.96);backdrop-filter:blur(6px);box-shadow:0 -8px 24px rgba(0,0,0,.35);z-index:40}
+    textarea{flex:1;min-height:72px;background:rgba(255,255,255,.04);color:var(--text);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px;outline:none}
+    textarea:focus{border-color:var(--accent)}
+    button.primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:56px;background:var(--primary);color:white;border:0;border-radius:12px;padding:12px 16px;cursor:pointer}
+    button.primary:hover{filter:brightness(1.05)}
+
+    /* Loader bot bouncing */
+    .loader{display:none;align-items:center;gap:8px;color:var(--muted)}
+    .dots{display:flex;gap:6px}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);opacity:.7;animation:bounce 1s infinite}
+    .dot:nth-child(2){animation-delay:.15s}
+    .dot:nth-child(3){animation-delay:.3s}
+    @keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-7px)}}
+
+    .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;border:1px solid rgba(255,255,255,.15)}
+
+    /* Toast bottom-center */
+    .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:rgba(239,68,68,.95);color:#fff;padding:10px 14px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.15);display:none;z-index:50}
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .layout{grid-template-columns:1fr}
+      .sidebar{display:none}
+      .content{padding:12px 0}
+      .chat{padding:0 12px}
+      .composer{left:0;right:0;padding:10px 12px}
+      .bubble{max-width:92%}
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <img class="logo-img" src="{{ url_for('static', filename='zoho.png') }}" alt="Zoho" />
+        <h1>Zoho Assistant</h1>
+      </div>
+      <button class="primary" id="new-chat" style="width:100%;margin-bottom:10px">+ Nouveau chat</button>
+      <div class="history" id="history"></div>
+    </aside>
+    <section class="main">
+      <header>
+        <h2>Assistant Zoho</h2>
+        <div class="muted">Powered by Gpt4o</div>
+      </header>
+      <div class="content">
+        {% block banners %}{% endblock %}
+        {% block content %}{% endblock %}
+      </div>
+      {% block composer %}{% endblock %}
+    </section>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
